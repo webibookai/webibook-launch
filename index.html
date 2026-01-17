@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
@@ -22,6 +23,17 @@
                 <h1 class="text-2xl font-bold tracking-wider text-white">Webi<span class="text-[#50E3C2]">Book</span></h1>
             </div>
         </header>
+
+        <!-- ✅ Popup Modal -->
+        <div id="popup-overlay" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
+            <div class="w-[92%] max-w-md rounded-2xl border border-gray-700 bg-black/80 backdrop-blur p-6 shadow-2xl">
+                <h3 id="popup-title" class="text-2xl font-bold text-white mb-2">Message</h3>
+                <p id="popup-message" class="text-gray-300 mb-6">...</p>
+                <button id="popup-close" class="btn-primary text-white font-bold py-3 px-6 rounded-md w-full">
+                    Close
+                </button>
+            </div>
+        </div>
 
         <!-- Main Content -->
         <main class="container mx-auto px-6 pt-24 pb-12 text-center relative z-10">
@@ -42,9 +54,9 @@
                  <div class="glow-border p-8 md:p-12">
                     <h3 class="text-3xl font-bold text-white mb-4">Be the First to Experience WebiBook</h3>
                     <p class="text-gray-400 mb-8">Our platform is launching soon. Join the waitlist for exclusive early access and updates.</p>
-                    
+
                     <div class="countdown-label">Launching in</div>
-                    
+
                     <!-- Countdown Timer -->
                     <div id="countdown" class="flex justify-center space-x-2 md:space-x-4 my-4">
                         <div class="text-center p-3 rounded-lg countdown-box w-20 md:w-24">
@@ -64,7 +76,7 @@
                             <div class="text-xs text-gray-400">Seconds</div>
                         </div>
                     </div>
-                    
+
                     <div class="launch-date">01 February 2026</div>
 
                     <!-- Waitlist Form -->
@@ -76,17 +88,6 @@
                         </button>
                     </form>
                     <div id="form-message" class="mt-4 text-green-400 h-5"></div>
-
-                    <!-- Referral Program -->
-                    <div id="referral-section" class="mt-12 hidden">
-                        <h4 class="text-xl font-semibold text-white">Success! Now, get this official referral link.</h4>
-                        <p class="text-gray-400 mt-2 mb-4">Keep it to yourself!</p>
-                        <div class="max-w-lg mx-auto flex items-center gap-2 p-2 rounded-md bg-black border border-gray-700">
-                            <input id="referral-link" type="text" readonly value="https://webibook.com/r/xyz123" class="bg-transparent w-full text-gray-300 focus:outline-none px-2">
-                            <button id="copy-btn" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-md text-sm transition-colors">Copy</button>
-                        </div>
-                        <div id="copy-message" class="mt-2 text-sm text-cyan-400 h-4"></div>
-                    </div>
                 </div>
             </section>
 
@@ -207,39 +208,31 @@
             messagingSenderId: "443279980203",
             appId: "1:443279980203:web:95bee5527b3d4e587d29ee"
         };
-        
-        // Initialize Firebase
+
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
-        
-        // Get referral code from URL if present
-        const urlParams = new URLSearchParams(window.location.search);
-        const referralCode = urlParams.get('ref');
-        let referredBy = referralCode || null;
-        
-        // Log referral click if code exists
-        if (referralCode) {
-            logReferralClick(referralCode);
+
+        // --- Popup helpers ---
+        const popupOverlay = document.getElementById('popup-overlay');
+        const popupTitle = document.getElementById('popup-title');
+        const popupMessage = document.getElementById('popup-message');
+        const popupClose = document.getElementById('popup-close');
+
+        function showPopup(title, message) {
+            popupTitle.textContent = title;
+            popupMessage.textContent = message;
+            popupOverlay.classList.remove('hidden');
+            popupOverlay.classList.add('flex');
         }
-        
-        // Function to log referral clicks
-        function logReferralClick(code) {
-            const clickData = {
-                referralCode: code,
-                timestamp: new Date(),
-                userAgent: navigator.userAgent,
-                pageUrl: window.location.href
-            };
-            
-            db.collection("referral-clicks").add(clickData)
-            .then(() => {
-                console.log("Referral click logged for code:", code);
-            })
-            .catch((error) => {
-                console.error("Error logging referral click: ", error);
-            });
+        function hidePopup() {
+            popupOverlay.classList.add('hidden');
+            popupOverlay.classList.remove('flex');
         }
-        
+        popupClose.addEventListener('click', hidePopup);
+        popupOverlay.addEventListener('click', (e) => {
+            if (e.target === popupOverlay) hidePopup();
+        });
+
         // --- Typing Animation ---
         const typingText = document.getElementById('typing-text');
         const words = ["learning.", "networking.", "growing.", "experiencing."];
@@ -268,7 +261,7 @@
                 setTimeout(type, 1200);
             }
         }
-        
+
         // --- Interactive Infographics ---
         function initInfographic(containerId) {
             const container = document.getElementById(containerId);
@@ -286,12 +279,11 @@
                 solutionLayer.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
             }
 
-            // Set initial position
             moveSlider(container.getBoundingClientRect().left + container.getBoundingClientRect().width / 2);
 
-            container.addEventListener('mousedown', (e) => { isDragging = true; });
-            container.addEventListener('touchstart', (e) => { isDragging = true; });
-            
+            container.addEventListener('mousedown', () => { isDragging = true; });
+            container.addEventListener('touchstart', () => { isDragging = true; });
+
             window.addEventListener('mouseup', () => { isDragging = false; });
             window.addEventListener('touchend', () => { isDragging = false; });
 
@@ -311,14 +303,12 @@
                     entry.target.classList.add('is-visible');
                 }
             });
-        }, {
-            threshold: 0.1
-        });
+        }, { threshold: 0.1 });
+
         featureCards.forEach((card, index) => {
             card.style.transitionDelay = `${index * 100}ms`;
             observer.observe(card);
         });
-
 
         // --- 3D Tilt Effect for Hook Cards ---
         const hookCards = document.querySelectorAll('.hook-card');
@@ -337,10 +327,8 @@
             });
         });
 
-
-        // --- Countdown Timer - Fixed to February 01, 2025 ---
+        // --- Countdown Timer ---
         const countdownElement = document.getElementById('countdown');
-        // Set launch date to February 01, 2025 at 00:00:00 GMT
         const launchDate = new Date('February 01, 2026 00:00:00 GMT+0000');
 
         function updateCountdown() {
@@ -363,118 +351,63 @@
             document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
         }
 
-        const countdownInterval = setInterval(updateCountdown, 1000);
+        setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        // --- Waitlist Form & Referral Logic ---
+        // --- Waitlist Form (Email-only) ---
         const waitlistForm = document.getElementById('waitlist-form');
         const formMessage = document.getElementById('form-message');
-        const referralSection = document.getElementById('referral-section');
-        const copyBtn = document.getElementById('copy-btn');
-        const referralLinkInput = document.getElementById('referral-link');
-        const copyMessage = document.getElementById('copy-message');
         const submitText = document.getElementById('submit-text');
         const submitSpinner = document.getElementById('submit-spinner');
 
-        waitlistForm.addEventListener('submit', function(e) {
+        function normalizeEmail(email) {
+            return email.trim().toLowerCase();
+        }
+
+        waitlistForm.addEventListener('submit', async function(e) {
             e.preventDefault();
-            const email = document.getElementById('email-input').value.trim();
+            const rawEmail = document.getElementById('email-input').value;
+            const email = normalizeEmail(rawEmail);
+
             if (!email) return;
-            
-            // Show loading state
+
+            // UI loading state
             submitText.textContent = "Processing...";
             submitSpinner.classList.remove('hidden');
-            
-            // Generate unique referral code
-            const referralCode = generateReferralCode();
-            
-            // Create user data object
-            const userData = {
-                email: email,
-                referralCode: referralCode,
-                referredBy: referredBy,
-                timestamp: new Date(),
-                status: "waitlist"
-            };
-            
-            // Save to Firestore
-            db.collection("register-users").add(userData)
-            .then((docRef) => {
-                // Success
-                formMessage.textContent = 'Thank you for joining the waitlist!';
-                waitlistForm.style.display = 'none';
-                referralLinkInput.value = `https://webibook.in`;
-                referralSection.classList.remove('hidden');
-                referralSection.style.opacity = 0;
-                setTimeout(() => {
-                    referralSection.style.transition = 'opacity 0.5s ease';
-                    referralSection.style.opacity = 1;
-                }, 10);
-                
-                // Reset button state
+            formMessage.textContent = "";
+
+            try {
+                // Use email as document ID to prevent duplicates
+                const docRef = db.collection("waitlist").doc(email);
+                const docSnap = await docRef.get();
+
+                if (docSnap.exists) {
+                    // Already registered
+                    showPopup("Already Registered", "This email is already registered. Stay tuned for updates!");
+                } else {
+                    // Create new
+                    await docRef.set({
+                        email: email,
+                        createdAt: new Date()
+                    });
+
+                    // Success
+                    showPopup("Thanks! Stay Tuned", "Thanks for joining the waitlist. We’ll reach out soon with updates!");
+                    waitlistForm.reset();
+                }
+
+            } catch (error) {
+                console.error("Waitlist error: ", error);
+                showPopup("Something went wrong", "We couldn’t save your email right now. Please try again in a moment.");
+            } finally {
                 submitText.textContent = "Get Early Access";
                 submitSpinner.classList.add('hidden');
-            })
-            .catch((error) => {
-                console.error("Error adding document: ", error);
-                formMessage.textContent = 'Error: ' + error.message;
-                submitText.textContent = "Try Again";
-                submitSpinner.classList.add('hidden');
-            });
-        });
-
-        // --- Generate Referral Code ---
-        function generateReferralCode() {
-            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-            let result = '';
-            for (let i = 0; i < 8; i++) {
-                result += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            return result;
-        }
-
-        // --- Copy to Clipboard ---
-        copyBtn.addEventListener('click', function() {
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(referralLinkInput.value).then(() => {
-                    showCopyMessage('Copied to clipboard!');
-                }).catch(err => {
-                    fallbackCopyTextToClipboard(referralLinkInput.value);
-                });
-            } else {
-                fallbackCopyTextToClipboard(referralLinkInput.value);
             }
         });
-        
-        function fallbackCopyTextToClipboard(text) {
-            const textArea = document.createElement("textarea");
-            textArea.value = text;
-            textArea.style.top = "0";
-            textArea.style.left = "0";
-            textArea.style.position = "fixed";
-            document.body.appendChild(textArea);
-            textArea.focus();
-            textArea.select();
-            try {
-                const successful = document.execCommand('copy');
-                if (successful) showCopyMessage('Copied to clipboard!');
-                else showCopyMessage('Could not copy text');
-            } catch (err) {
-                showCopyMessage('Oops, unable to copy');
-            }
-            document.body.removeChild(textArea);
-        }
-
-        function showCopyMessage(message) {
-            copyMessage.textContent = message;
-            setTimeout(() => {
-                copyMessage.textContent = '';
-            }, 2000);
-        }
 
         // --- Set current year in footer ---
         document.getElementById('year').textContent = new Date().getFullYear();
-        
+
         // --- Initialize Scripts on Load ---
         document.addEventListener('DOMContentLoaded', () => {
             type();

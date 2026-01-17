@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebiBook - The Future of Webinars is Here</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+</head>
+<body class="antialiased">
+    <div class="background-grid"></div>
+    <div class="relative min-h-screen w-full">
+        <!-- Header -->
+        <header class="fixed top-0 left-0 right-0 z-20 p-4 bg-black/30 backdrop-blur-sm">
+            <div class="container mx-auto flex justify-between items-center">
+                <h1 class="text-2xl font-bold tracking-wider text-white">Webi<span class="text-[#50E3C2]">Book</span></h1>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-6 pt-24 pb-12 text-center relative z-10">
+
+            <!-- Hero Section -->
+            <section id="hero" class="pt-20 pb-24">
+                <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight hero-title mb-4">The Future of Webinars is Here.</h2>
+                <p class="max-w-3xl mx-auto text-lg md:text-xl text-gray-400 mb-8">
+                    Stop searching, start <span id="typing-text" class="text-white font-medium">experiencing.</span>
+                </p>
+                <a href="#waitlist" class="btn-primary inline-block text-white font-bold py-3 px-8 rounded-lg text-lg">
+                    Join the Waitlist
+                </a>
+            </section>
+
+            <!-- Waitlist & Countdown Section -->
+            <section id="waitlist" class="max-w-4xl mx-auto py-16">
+                 <div class="glow-border p-8 md:p-12">
+                    <h3 class="text-3xl font-bold text-white mb-4">Be the First to Experience WebiBook</h3>
+                    <p class="text-gray-400 mb-8">Our platform is launching soon. Join the waitlist for exclusive early access and updates.</p>
+                    
+                    <div class="countdown-label">Launching in</div>
+                    
+                    <!-- Countdown Timer -->
+                    <div id="countdown" class="flex justify-center space-x-2 md:space-x-4 my-4">
+                        <div class="text-center p-3 rounded-lg countdown-box w-20 md:w-24">
+                            <div id="days" class="text-3xl md:text-4xl font-bold text-white">00</div>
+                            <div class="text-xs text-gray-400">Days</div>
+                        </div>
+                        <div class="text-center p-3 rounded-lg countdown-box w-20 md:w-24">
+                            <div id="hours" class="text-3xl md:text-4xl font-bold text-white">00</div>
+                            <div class="text-xs text-gray-400">Hours</div>
+                        </div>
+                        <div class="text-center p-3 rounded-lg countdown-box w-20 md:w-24">
+                            <div id="minutes" class="text-3xl md:text-4xl font-bold text-white">00</div>
+                            <div class="text-xs text-gray-400">Minutes</div>
+                        </div>
+                        <div class="text-center p-3 rounded-lg countdown-box w-20 md:w-24">
+                            <div id="seconds" class="text-3xl md:text-4xl font-bold text-white">00</div>
+                            <div class="text-xs text-gray-400">Seconds</div>
+                        </div>
+                    </div>
+                    
+                    <div class="launch-date">01 February 2026</div>
+
+                    <!-- Waitlist Form -->
+                    <form id="waitlist-form" class="w-full max-w-lg mx-auto flex flex-col sm:flex-row gap-4 mt-8">
+                        <input type="email" id="email-input" required placeholder="Enter your email address" class="form-input w-full flex-grow px-4 py-3 rounded-md text-white focus:outline-none">
+                        <button type="submit" class="btn-primary text-white font-bold py-3 px-6 rounded-md whitespace-nowrap flex items-center justify-center">
+                            <span id="submit-text">Get Early Access</span>
+                            <div id="submit-spinner" class="loading-spinner hidden"></div>
+                        </button>
+                    </form>
+                    <div id="form-message" class="mt-4 text-green-400 h-5"></div>
+
+                    <!-- Referral Program -->
+                    <div id="referral-section" class="mt-12 hidden">
+                        <h4 class="text-xl font-semibold text-white">Success! Now, get this official referral link.</h4>
+                        <p class="text-gray-400 mt-2 mb-4">Keep it to yourself!</p>
+                        <div class="max-w-lg mx-auto flex items-center gap-2 p-2 rounded-md bg-black border border-gray-700">
+                            <input id="referral-link" type="text" readonly value="https://webibook.com/r/xyz123" class="bg-transparent w-full text-gray-300 focus:outline-none px-2">
+                            <button id="copy-btn" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-md text-sm transition-colors">Copy</button>
+                        </div>
+                        <div id="copy-message" class="mt-2 text-sm text-cyan-400 h-4"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Problem & Solution -->
+            <section class="py-20">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="text-left">
+                        <h3 class="text-3xl font-bold text-white mb-4">The Problem</h3>
+                        <p class="text-gray-400 text-lg">Finding, booking, and engaging in relevant webinars is inefficient. Current platforms are fragmented, focusing either on hosting (Zoom) or broad listings (Eventbrite), but never mastering the entire professional journey.</p>
+                    </div>
+                    <div class="glow-border p-0 h-40">
+                        <div class="interactive-infographic" id="infographic1">
+                            <div class="infographic-layer infographic-problem">Fragmented tools, missed opportunities, passive viewing.</div>
+                            <div class="infographic-layer infographic-solution">One platform, smart discovery, active engagement.</div>
+                            <div class="infographic-slider"><div class="infographic-slider-handle"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center mt-16">
+                     <div class="glow-border p-0 h-40 order-last md:order-first">
+                        <div class="interactive-infographic" id="infographic2">
+                            <div class="infographic-layer infographic-problem">Information overload, manual searching, generic content.</div>
+                            <div class="infographic-layer infographic-solution">AI recommendations, one-click booking, personalized journey.</div>
+                            <div class="infographic-slider"><div class="infographic-slider-handle"></div></div>
+                        </div>
+                    </div>
+                    <div class="text-left">
+                        <h3 class="text-3xl font-bold text-white mb-4">The WebiBook Solution</h3>
+                        <p class="text-gray-400 text-lg">WebiBook integrates the entire experience. From AI-powered discovery and seamless booking to interactive networking and deep analytics, we provide a single, intelligent platform for attendees and organizers.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features" class="py-20">
+                <h3 class="text-3xl font-bold text-white mb-12">An All-in-One Platform</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
+                    <div class="feature-card p-6 rounded-xl">
+                        <h4 class="text-xl font-bold text-white mb-2">✅ Personalized Discovery</h4>
+                        <p class="text-gray-400">AI-driven recommendations based on your interests, industry, and past behavior. Find what matters, effortlessly.</p>
+                    </div>
+                    <div class="feature-card p-6 rounded-xl">
+                        <h4 class="text-xl font-bold text-white mb-2">✅ Seamless Booking</h4>
+                        <p class="text-gray-400">One-click booking with automatic calendar synchronization and intelligent reminders. Never miss an event.</p>
+                    </div>
+                    <div class="feature-card p-6 rounded-xl">
+                        <h4 class="text-xl font-bold text-white mb-2">✅ Built-in Networking</h4>
+                        <p class="text-gray-400">Engage in discussion forums, live Q&A, and connect with peers through our AI matchmaking.</p>
+                    </div>
+                    <div class="feature-card p-6 rounded-xl">
+                        <h4 class="text-xl font-bold text-white mb-2">✅ Event Insights</h4>
+                        <p class="text-gray-400">Powerful analytics for organizers and personalized feedback for attendees to improve future experiences.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hook Section -->
+            <section id="transform" class="py-20">
+                <h3 class="text-3xl md:text-4xl font-bold text-white mb-12">Transform Your Professional Journey</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto text-left">
+                    <div class="hook-card p-8 red-border">
+                        <h4 class="text-2xl font-bold text-red-400 mb-4">The Old Way: Chaos</h4>
+                        <ul class="space-y-3 text-gray-400">
+                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">✕</span><span>Endless scrolling through generic event sites.</span></li>
+                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">✕</span><span>Juggling multiple platforms for discovery and booking.</span></li>
+                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">✕</span><span>Missed opportunities due to information overload.</span></li>
+                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">✕</span><span>Passive viewing with zero meaningful interaction.</span></li>
+                        </ul>
+                    </div>
+                    <div class="hook-card p-8 green-border">
+                        <h4 class="text-2xl font-bold text-green-400 mb-4">The WebiBook Way: Intelligence</h4>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start"><span class="text-green-500 mr-3 mt-1">✔</span><span>AI delivers hyper-relevant events directly to you.</span></li>
+                            <li class="flex items-start"><span class="text-green-500 mr-3 mt-1">✔</span><span>One-click booking and networking in one place.</span></li>
+                            <li class="flex items-start"><span class="text-green-500 mr-3 mt-1">✔</span><span>Never miss a key event with smart recommendations.</span></li>
+                            <li class="flex items-start"><span class="text-green-500 mr-3 mt-1">✔</span><span>Active participation with AI-powered networking.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Team Section -->
+            <section id="team" class="py-20">
+                <h3 class="text-3xl font-bold text-white mb-12">The Visionaries</h3>
+                <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="founder-card p-8 text-center">
+                        <div class="shine"></div>
+                        <img src="sai_pic.jpg" alt="Founder Headshot" class="w-24 h-24 rounded-full mx-auto mb-6 border-2 border-gray-700 relative z-10">
+                        <h3 class="text-2xl font-bold text-white relative z-10">Mr. Saiprasad Shiragave</h3>
+                        <p class="text-cyan-400 mb-4 relative z-10">Founder</p>
+                        <p class="text-lg italic text-gray-300 relative z-10">"We're creating an intelligent ecosystem to empower professional growth and connection in the digital age."</p>
+                    </div>
+                    <div class="founder-card p-8 text-center">
+                        <div class="shine"></div>
+                        <img src="pavan_pic.png" alt="Co-founder Headshot" class="w-24 h-24 rounded-full mx-auto mb-6 border-2 border-gray-700 relative z-10">
+                        <h3 class="text-2xl font-bold text-white relative z-10">Mr. Pavan Patil</h3>
+                        <p class="text-cyan-400 mb-4 relative z-10">Co-founder</p>
+                        <p class="text-lg italic text-gray-300 relative z-10">"Our focus is on building a seamless, intuitive platform that anticipates user needs and fosters genuine community."</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center py-8 border-t border-gray-800 relative z-10">
+            <p class="text-gray-500">&copy; <span id="year"></span> WebiBook. All rights reserved. The future is coming.</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- Firebase Initialization ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyA94Sqi3Mj8J6NNOsTgnb3G0mzaBNSbmgs",
+            authDomain: "webibook-ed846.firebaseapp.com",
+            projectId: "webibook-ed846",
+            storageBucket: "webibook-ed846.appspot.com",
+            messagingSenderId: "443279980203",
+            appId: "1:443279980203:web:95bee5527b3d4e587d29ee"
+        };
+        
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        
+        // Get referral code from URL if present
+        const urlParams = new URLSearchParams(window.location.search);
+        const referralCode = urlParams.get('ref');
+        let referredBy = referralCode || null;
+        
+        // Log referral click if code exists
+        if (referralCode) {
+            logReferralClick(referralCode);
+        }
+        
+        // Function to log referral clicks
+        function logReferralClick(code) {
+            const clickData = {
+                referralCode: code,
+                timestamp: new Date(),
+                userAgent: navigator.userAgent,
+                pageUrl: window.location.href
+            };
+            
+            db.collection("referral-clicks").add(clickData)
+            .then(() => {
+                console.log("Referral click logged for code:", code);
+            })
+            .catch((error) => {
+                console.error("Error logging referral click: ", error);
+            });
+        }
+        
+        // --- Typing Animation ---
+        const typingText = document.getElementById('typing-text');
+        const words = ["learning.", "networking.", "growing.", "experiencing."];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentWord = words[wordIndex];
+            const currentChars = currentWord.substring(0, charIndex);
+            typingText.textContent = currentChars;
+            typingText.classList.add('typing-effect');
+
+            if (!isDeleting && charIndex < currentWord.length) {
+                charIndex++;
+                setTimeout(type, 100);
+            } else if (isDeleting && charIndex > 0) {
+                charIndex--;
+                setTimeout(type, 50);
+            } else {
+                isDeleting = !isDeleting;
+                typingText.classList.remove('typing-effect');
+                if (!isDeleting) {
+                    wordIndex = (wordIndex + 1) % words.length;
+                }
+                setTimeout(type, 1200);
+            }
+        }
+        
+        // --- Interactive Infographics ---
+        function initInfographic(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const slider = container.querySelector('.infographic-slider');
+            const solutionLayer = container.querySelector('.infographic-solution');
+            let isDragging = false;
+
+            function moveSlider(clientX) {
+                const rect = container.getBoundingClientRect();
+                let x = clientX - rect.left;
+                x = Math.max(0, Math.min(x, rect.width));
+                const percent = (x / rect.width) * 100;
+                slider.style.left = `${percent}%`;
+                solutionLayer.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
+            }
+
+            // Set initial position
+            moveSlider(container.getBoundingClientRect().left + container.getBoundingClientRect().width / 2);
+
+            container.addEventListener('mousedown', (e) => { isDragging = true; });
+            container.addEventListener('touchstart', (e) => { isDragging = true; });
+            
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('touchend', () => { isDragging = false; });
+
+            window.addEventListener('mousemove', (e) => {
+                if (isDragging) moveSlider(e.clientX);
+            });
+            window.addEventListener('touchmove', (e) => {
+                if (isDragging) moveSlider(e.touches[0].clientX);
+            });
+        }
+
+        // --- Scroll Animations for Feature Cards ---
+        const featureCards = document.querySelectorAll('.feature-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        featureCards.forEach((card, index) => {
+            card.style.transitionDelay = `${index * 100}ms`;
+            observer.observe(card);
+        });
+
+
+        // --- 3D Tilt Effect for Hook Cards ---
+        const hookCards = document.querySelectorAll('.hook-card');
+        hookCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const { width, height } = rect;
+                const rotateX = (y / height - 0.5) * -15;
+                const rotateY = (x / width - 0.5) * 15;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+            });
+        });
+
+
+        // --- Countdown Timer - Fixed to February 01, 2025 ---
+        const countdownElement = document.getElementById('countdown');
+        // Set launch date to February 01, 2025 at 00:00:00 GMT
+        const launchDate = new Date('February 01, 2026 00:00:00 GMT+0000');
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+
+            if (distance < 0) {
+                countdownElement.innerHTML = "<div class='text-3xl font-bold text-green-400'>Launched!</div>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+        }
+
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // --- Waitlist Form & Referral Logic ---
+        const waitlistForm = document.getElementById('waitlist-form');
+        const formMessage = document.getElementById('form-message');
+        const referralSection = document.getElementById('referral-section');
+        const copyBtn = document.getElementById('copy-btn');
+        const referralLinkInput = document.getElementById('referral-link');
+        const copyMessage = document.getElementById('copy-message');
+        const submitText = document.getElementById('submit-text');
+        const submitSpinner = document.getElementById('submit-spinner');
+
+        waitlistForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email-input').value.trim();
+            if (!email) return;
+            
+            // Show loading state
+            submitText.textContent = "Processing...";
+            submitSpinner.classList.remove('hidden');
+            
+            // Generate unique referral code
+            const referralCode = generateReferralCode();
+            
+            // Create user data object
+            const userData = {
+                email: email,
+                referralCode: referralCode,
+                referredBy: referredBy,
+                timestamp: new Date(),
+                status: "waitlist"
+            };
+            
+            // Save to Firestore
+            db.collection("register-users").add(userData)
+            .then((docRef) => {
+                // Success
+                formMessage.textContent = 'Thank you for joining the waitlist!';
+                waitlistForm.style.display = 'none';
+                referralLinkInput.value = `https://webibook.in`;
+                referralSection.classList.remove('hidden');
+                referralSection.style.opacity = 0;
+                setTimeout(() => {
+                    referralSection.style.transition = 'opacity 0.5s ease';
+                    referralSection.style.opacity = 1;
+                }, 10);
+                
+                // Reset button state
+                submitText.textContent = "Get Early Access";
+                submitSpinner.classList.add('hidden');
+            })
+            .catch((error) => {
+                console.error("Error adding document: ", error);
+                formMessage.textContent = 'Error: ' + error.message;
+                submitText.textContent = "Try Again";
+                submitSpinner.classList.add('hidden');
+            });
+        });
+
+        // --- Generate Referral Code ---
+        function generateReferralCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            for (let i = 0; i < 8; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        // --- Copy to Clipboard ---
+        copyBtn.addEventListener('click', function() {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(referralLinkInput.value).then(() => {
+                    showCopyMessage('Copied to clipboard!');
+                }).catch(err => {
+                    fallbackCopyTextToClipboard(referralLinkInput.value);
+                });
+            } else {
+                fallbackCopyTextToClipboard(referralLinkInput.value);
+            }
+        });
+        
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) showCopyMessage('Copied to clipboard!');
+                else showCopyMessage('Could not copy text');
+            } catch (err) {
+                showCopyMessage('Oops, unable to copy');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showCopyMessage(message) {
+            copyMessage.textContent = message;
+            setTimeout(() => {
+                copyMessage.textContent = '';
+            }, 2000);
+        }
+
+        // --- Set current year in footer ---
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // --- Initialize Scripts on Load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            type();
+            initInfographic('infographic1');
+            initInfographic('infographic2');
+        });
+    </script>
+</body>
+</html>

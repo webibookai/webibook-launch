@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,19 +9,22 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet">
 
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
 </head>
+
 <body class="antialiased">
     <div class="background-grid"></div>
     <div class="relative min-h-screen w-full">
         <!-- Header -->
         <header class="fixed top-0 left-0 right-0 z-20 p-4 bg-black/30 backdrop-blur-sm">
             <div class="container mx-auto flex justify-between items-center">
-                <h1 class="text-2xl font-bold tracking-wider text-white">Webi<span class="text-[#50E3C2]">Book</span></h1>
+                <h1 class="text-2xl font-bold tracking-wider text-white">Webi<span class="text-[#50E3C2]">Book</span>
+                </h1>
             </div>
         </header>
 
@@ -40,7 +44,8 @@
 
             <!-- Hero Section -->
             <section id="hero" class="pt-20 pb-24">
-                <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight hero-title mb-4">The Future of Webinars is Here.</h2>
+                <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight hero-title mb-4">The Future of Webinars is
+                    Here.</h2>
                 <p class="max-w-3xl mx-auto text-lg md:text-xl text-gray-400 mb-8">
                     Stop searching, start <span id="typing-text" class="text-white font-medium">experiencing.</span>
                 </p>
@@ -51,9 +56,10 @@
 
             <!-- Waitlist & Countdown Section -->
             <section id="waitlist" class="max-w-4xl mx-auto py-16">
-                 <div class="glow-border p-8 md:p-12">
+                <div class="glow-border p-8 md:p-12">
                     <h3 class="text-3xl font-bold text-white mb-4">Be the First to Experience WebiBook</h3>
-                    <p class="text-gray-400 mb-8">Our platform is launching soon. Join the waitlist for exclusive early access and updates.</p>
+                    <p class="text-gray-400 mb-8">Our platform is launching soon. Join the waitlist for exclusive early
+                        access and updates.</p>
 
                     <div class="countdown-label">Launching in</div>
 
@@ -81,8 +87,10 @@
 
                     <!-- Waitlist Form -->
                     <form id="waitlist-form" class="w-full max-w-lg mx-auto flex flex-col sm:flex-row gap-4 mt-8">
-                        <input type="email" id="email-input" required placeholder="Enter your email address" class="form-input w-full flex-grow px-4 py-3 rounded-md text-white focus:outline-none">
-                        <button type="submit" class="btn-primary text-white font-bold py-3 px-6 rounded-md whitespace-nowrap flex items-center justify-center">
+                        <input type="email" id="email-input" required placeholder="Enter your email address"
+                            class="form-input w-full flex-grow px-4 py-3 rounded-md text-white focus:outline-none">
+                        <button type="submit"
+                            class="btn-primary text-white font-bold py-3 px-6 rounded-md whitespace-nowrap flex items-center justify-center">
                             <span id="submit-text">Get Early Access</span>
                             <div id="submit-spinner" class="loading-spinner hidden"></div>
                         </button>
@@ -96,27 +104,39 @@
                 <div class="grid md:grid-cols-2 gap-12 items-center">
                     <div class="text-left">
                         <h3 class="text-3xl font-bold text-white mb-4">The Problem</h3>
-                        <p class="text-gray-400 text-lg">Finding, booking, and engaging in relevant webinars is inefficient. Current platforms are fragmented, focusing either on hosting (Zoom) or broad listings (Eventbrite), but never mastering the entire professional journey.</p>
+                        <p class="text-gray-400 text-lg">Finding, booking, and engaging in relevant webinars is
+                            inefficient. Current platforms are fragmented, focusing either on hosting (Zoom) or broad
+                            listings (Eventbrite), but never mastering the entire professional journey.</p>
                     </div>
                     <div class="glow-border p-0 h-40">
                         <div class="interactive-infographic" id="infographic1">
-                            <div class="infographic-layer infographic-problem">Fragmented tools, missed opportunities, passive viewing.</div>
-                            <div class="infographic-layer infographic-solution">One platform, smart discovery, active engagement.</div>
-                            <div class="infographic-slider"><div class="infographic-slider-handle"></div></div>
+                            <div class="infographic-layer infographic-problem">Fragmented tools, missed opportunities,
+                                passive viewing.</div>
+                            <div class="infographic-layer infographic-solution">One platform, smart discovery, active
+                                engagement.</div>
+                            <div class="infographic-slider">
+                                <div class="infographic-slider-handle"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="grid md:grid-cols-2 gap-12 items-center mt-16">
-                     <div class="glow-border p-0 h-40 order-last md:order-first">
+                    <div class="glow-border p-0 h-40 order-last md:order-first">
                         <div class="interactive-infographic" id="infographic2">
-                            <div class="infographic-layer infographic-problem">Information overload, manual searching, generic content.</div>
-                            <div class="infographic-layer infographic-solution">AI recommendations, one-click booking, personalized journey.</div>
-                            <div class="infographic-slider"><div class="infographic-slider-handle"></div></div>
+                            <div class="infographic-layer infographic-problem">Information overload, manual searching,
+                                generic content.</div>
+                            <div class="infographic-layer infographic-solution">AI recommendations, one-click booking,
+                                personalized journey.</div>
+                            <div class="infographic-slider">
+                                <div class="infographic-slider-handle"></div>
+                            </div>
                         </div>
                     </div>
                     <div class="text-left">
                         <h3 class="text-3xl font-bold text-white mb-4">The WebiBook Solution</h3>
-                        <p class="text-gray-400 text-lg">WebiBook integrates the entire experience. From AI-powered discovery and seamless booking to interactive networking and deep analytics, we provide a single, intelligent platform for attendees and organizers.</p>
+                        <p class="text-gray-400 text-lg">WebiBook integrates the entire experience. From AI-powered
+                            discovery and seamless booking to interactive networking and deep analytics, we provide a
+                            single, intelligent platform for attendees and organizers.</p>
                     </div>
                 </div>
             </section>
@@ -127,19 +147,23 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
                     <div class="feature-card p-6 rounded-xl">
                         <h4 class="text-xl font-bold text-white mb-2">✅ Personalized Discovery</h4>
-                        <p class="text-gray-400">AI-driven recommendations based on your interests, industry, and past behavior. Find what matters, effortlessly.</p>
+                        <p class="text-gray-400">AI-driven recommendations based on your interests, industry, and past
+                            behavior. Find what matters, effortlessly.</p>
                     </div>
                     <div class="feature-card p-6 rounded-xl">
                         <h4 class="text-xl font-bold text-white mb-2">✅ Seamless Booking</h4>
-                        <p class="text-gray-400">One-click booking with automatic calendar synchronization and intelligent reminders. Never miss an event.</p>
+                        <p class="text-gray-400">One-click booking with automatic calendar synchronization and
+                            intelligent reminders. Never miss an event.</p>
                     </div>
                     <div class="feature-card p-6 rounded-xl">
                         <h4 class="text-xl font-bold text-white mb-2">✅ Built-in Networking</h4>
-                        <p class="text-gray-400">Engage in discussion forums, live Q&A, and connect with peers through our AI matchmaking.</p>
+                        <p class="text-gray-400">Engage in discussion forums, live Q&A, and connect with peers through
+                            our AI matchmaking.</p>
                     </div>
                     <div class="feature-card p-6 rounded-xl">
                         <h4 class="text-xl font-bold text-white mb-2">✅ Event Insights</h4>
-                        <p class="text-gray-400">Powerful analytics for organizers and personalized feedback for attendees to improve future experiences.</p>
+                        <p class="text-gray-400">Powerful analytics for organizers and personalized feedback for
+                            attendees to improve future experiences.</p>
                     </div>
                 </div>
             </section>
@@ -151,19 +175,27 @@
                     <div class="hook-card p-8 red-border">
                         <h4 class="text-2xl font-bold text-red-400 mb-4">The Old Way: Chaos</h4>
                         <ul class="space-y-3 text-gray-400">
-                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">✕</span><span>Endless scrolling through generic event sites.</span></li>
-                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">✕</span><span>Juggling multiple platforms for discovery and booking.</span></li>
-                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">✕</span><span>Missed opportunities due to information overload.</span></li>
-                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">✕</span><span>Passive viewing with zero meaningful interaction.</span></li>
+                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">✕</span><span>Endless
+                                    scrolling through generic event sites.</span></li>
+                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">✕</span><span>Juggling
+                                    multiple platforms for discovery and booking.</span></li>
+                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">✕</span><span>Missed
+                                    opportunities due to information overload.</span></li>
+                            <li class="flex items-start"><span class="text-red-500 mr-3 mt-1">✕</span><span>Passive
+                                    viewing with zero meaningful interaction.</span></li>
                         </ul>
                     </div>
                     <div class="hook-card p-8 green-border">
                         <h4 class="text-2xl font-bold text-green-400 mb-4">The WebiBook Way: Intelligence</h4>
                         <ul class="space-y-3 text-gray-300">
-                            <li class="flex items-start"><span class="text-green-500 mr-3 mt-1">✔</span><span>AI delivers hyper-relevant events directly to you.</span></li>
-                            <li class="flex items-start"><span class="text-green-500 mr-3 mt-1">✔</span><span>One-click booking and networking in one place.</span></li>
-                            <li class="flex items-start"><span class="text-green-500 mr-3 mt-1">✔</span><span>Never miss a key event with smart recommendations.</span></li>
-                            <li class="flex items-start"><span class="text-green-500 mr-3 mt-1">✔</span><span>Active participation with AI-powered networking.</span></li>
+                            <li class="flex items-start"><span class="text-green-500 mr-3 mt-1">✔</span><span>AI
+                                    delivers hyper-relevant events directly to you.</span></li>
+                            <li class="flex items-start"><span class="text-green-500 mr-3 mt-1">✔</span><span>One-click
+                                    booking and networking in one place.</span></li>
+                            <li class="flex items-start"><span class="text-green-500 mr-3 mt-1">✔</span><span>Never miss
+                                    a key event with smart recommendations.</span></li>
+                            <li class="flex items-start"><span class="text-green-500 mr-3 mt-1">✔</span><span>Active
+                                    participation with AI-powered networking.</span></li>
                         </ul>
                     </div>
                 </div>
@@ -175,17 +207,21 @@
                 <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10">
                     <div class="founder-card p-8 text-center">
                         <div class="shine"></div>
-                        <img src="sai_pic.jpg" alt="Founder Headshot" class="w-24 h-24 rounded-full mx-auto mb-6 border-2 border-gray-700 relative z-10">
+                        <img src="sai_pic.jpg" alt="Founder Headshot"
+                            class="w-24 h-24 rounded-full mx-auto mb-6 border-2 border-gray-700 relative z-10">
                         <h3 class="text-2xl font-bold text-white relative z-10">Mr. Saiprasad Shiragave</h3>
                         <p class="text-cyan-400 mb-4 relative z-10">Founder</p>
-                        <p class="text-lg italic text-gray-300 relative z-10">"We're creating an intelligent ecosystem to empower professional growth and connection in the digital age."</p>
+                        <p class="text-lg italic text-gray-300 relative z-10">"We're creating an intelligent ecosystem
+                            to empower professional growth and connection in the digital age."</p>
                     </div>
                     <div class="founder-card p-8 text-center">
                         <div class="shine"></div>
-                        <img src="pavan_pic.png" alt="Co-founder Headshot" class="w-24 h-24 rounded-full mx-auto mb-6 border-2 border-gray-700 relative z-10">
+                        <img src="pavan.jpeg" alt="Co-founder Headshot"
+                            class="w-24 h-24 rounded-full mx-auto mb-6 border-2 border-gray-700 relative z-10">
                         <h3 class="text-2xl font-bold text-white relative z-10">Mr. Pavan Patil</h3>
                         <p class="text-cyan-400 mb-4 relative z-10">Co-founder</p>
-                        <p class="text-lg italic text-gray-300 relative z-10">"Our focus is on building a seamless, intuitive platform that anticipates user needs and fosters genuine community."</p>
+                        <p class="text-lg italic text-gray-300 relative z-10">"Our focus is on building a seamless,
+                            intuitive platform that anticipates user needs and fosters genuine community."</p>
                     </div>
                 </div>
             </section>
@@ -194,7 +230,8 @@
 
         <!-- Footer -->
         <footer class="text-center py-8 border-t border-gray-800 relative z-10">
-            <p class="text-gray-500">&copy; <span id="year"></span> WebiBook. All rights reserved. The future is coming.</p>
+            <p class="text-gray-500">&copy; <span id="year"></span> WebiBook. All rights reserved. The future is coming.
+            </p>
         </footer>
     </div>
 
@@ -364,7 +401,7 @@
             return email.trim().toLowerCase();
         }
 
-        waitlistForm.addEventListener('submit', async function(e) {
+        waitlistForm.addEventListener('submit', async function (e) {
             e.preventDefault();
             const rawEmail = document.getElementById('email-input').value;
             const email = normalizeEmail(rawEmail);
@@ -416,4 +453,5 @@
         });
     </script>
 </body>
+
 </html>
